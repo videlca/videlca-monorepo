@@ -136,6 +136,14 @@ export class Locacion {
     })
     estado: boolean;
 
+    // RECIBE CORREOS AUTOMATICOS (contactos) -> bool
+    @Column({
+        type: 'boolean',
+        name: 'enviar_correos',
+        default: false
+    })
+    enviarCorreos: boolean;
+
     @OneToMany(
         () => OrdenServicio,
         (ordenServicio) => ordenServicio.idLocacion

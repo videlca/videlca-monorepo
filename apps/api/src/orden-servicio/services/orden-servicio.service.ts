@@ -2132,6 +2132,7 @@ export class OrdenServicioService {
 
     let puesto: { email: string; nombre: string | null }[] = [];
     let idClienteContactos = idCliente;
+    let enviarCorreosPuesto: boolean | null = null;
 
     if (idLocacion) {
       const locacion = await this.dataSource.getRepository(Locacion).findOne({
@@ -2140,9 +2141,18 @@ export class OrdenServicioService {
       });
       if (!locacion) throw new NotFoundException(`Locación con id "${idLocacion}" no encontrada`);
       idClienteContactos = locacion.idCliente?.idCliente;
-      const correosPuesto = await correoRepo.find({ where: { locacion: { idLocacion } }, order: { email: 'ASC' } });
-      puesto = correosPuesto.map(destinatario);
+      // Los contactos del puesto solo se ofrecen si el puesto y su cliente tienen activo el envio de correos
+      enviarCorreosPuesto = Boolean(locacion.enviarCorreos && locacion.idCliente?.enviarCorreos);
+      if (enviarCorreosPuesto) {
+        const correosPuesto = await correoRepo.find({ where: { locacion: { idLocacion } }, order: { email: 'ASC' } });
+        puesto = correosPuesto.map(destinatario);
+      }
     }
+
+    const clienteContactos = idClienteContactos
+      ? await this.dataSource.getRepository(Cliente).findOne({ where: { idCliente: idClienteContactos } })
+      : null;
+    const enviarCorreosCliente = clienteContactos ? clienteContactos.enviarCorreos : null;
 
     const vistos = new Set(puesto.map((d) => d.email.toLowerCase()));
     const sinRepetir = <T extends { email: string }>(lista: T[]) =>
@@ -2153,7 +2163,7 @@ export class OrdenServicioService {
         return true;
       });
 
-    const cliente = idClienteContactos
+    const cliente = idClienteContactos && enviarCorreosCliente
       ? sinRepetir(
           (await correoRepo.find({ where: { cliente: { idCliente: idClienteContactos } }, order: { email: 'ASC' } }))
             .map(destinatario),
@@ -2166,7 +2176,7 @@ export class OrdenServicioService {
     });
     const aplicacion = sinRepetir(correosApp.map((c) => ({ email: c.email.trim(), nombre: c.descripcion || null })));
 
-    return { puesto, cliente, aplicacion };
+    return { puesto, cliente, aplicacion, enviarCorreosPuesto, enviarCorreosCliente };
 
   }
 

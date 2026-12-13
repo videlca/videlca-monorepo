@@ -123,6 +123,7 @@ export function ClientesTab() {
       idTipoCliente: 0,
       idSegmentacion: 0,
       idSubSegmentacion: 0,
+      enviarCorreos: false,
     },
   });
 
@@ -142,6 +143,7 @@ export function ClientesTab() {
       idSegmentacion: 0,
       idSubSegmentacion: 0,
       estado: true,
+      enviarCorreos: false,
     },
   });
 
@@ -165,6 +167,7 @@ export function ClientesTab() {
       primerApellidoResponsable: "",
       telefono: "",
       diasAnticipaticionNotificacion: 0,
+      enviarCorreos: false,
       correos: [],
     },
   });
@@ -198,6 +201,7 @@ export function ClientesTab() {
       idSegmentacion: clienteRow.idSubSegmentacion?.segmentacion?.idSegmentacion || 0,
       idSubSegmentacion: clienteRow.idSubSegmentacion?.idSubSegmentacion || 0,
       estado: clienteRow.estado ?? true,
+      enviarCorreos: clienteRow.enviarCorreos ?? false,
     });
 
     setCorreosCliente([]);
@@ -223,6 +227,7 @@ export function ClientesTab() {
             idSegmentacion: cliente.idSubSegmentacion?.segmentacion?.idSegmentacion || 0,
             idSubSegmentacion: cliente.idSubSegmentacion?.idSubSegmentacion || 0,
             estado: cliente.estado ?? true,
+            enviarCorreos: cliente.enviarCorreos ?? false,
           });
         }
       },
@@ -277,6 +282,11 @@ export function ClientesTab() {
       cell: ({ row }) => {
         return <StateLabel state={row.original.estado} />;
       },
+    },
+    {
+      accessorKey: "enviarCorreos",
+      header: "Envío de correos",
+      cell: ({ row }) => <StateLabel state={row.original.enviarCorreos} />,
     },
     {
       accessorKey: "acciones",
@@ -406,6 +416,7 @@ export function ClientesTab() {
               ...submitData,
               idTipoIdentificacion: Number(data.idTipoIdentificacion),
               idTipoCliente: Number(data.idTipoCliente),
+              enviarCorreos: String(data.enviarCorreos) === "true",
               correos: correosCliente,
             };
 
@@ -514,6 +525,12 @@ export function ClientesTab() {
                 />
               </>
             )}
+            <InputSelectStateBoolean
+              label="Enviar correos a sus contactos"
+              placeholder="Enviar correos"
+              id="enviarCorreos"
+              {...registerCreate("enviarCorreos")}
+            />
           </div>
           {/* Contactos que reciben los avisos de las ordenes asignadas directo a este cliente (sin puesto). Las
               ordenes de un puesto avisan a los contactos del puesto */}
@@ -524,7 +541,8 @@ export function ClientesTab() {
             <Typography variant="caption" color="text.secondary">
               Reciben los avisos de las órdenes asignadas directamente a este
               cliente (sin puesto). Las órdenes de un puesto avisan a los
-              correos del puesto.
+              correos del puesto. Solo se envían si "Enviar correos a sus
+              contactos" está activo.
             </Typography>
             <ConfiguracionCorreo
               correos={correosCliente}
@@ -560,6 +578,7 @@ export function ClientesTab() {
               idTipoIdentificacion: Number(data.idTipoIdentificacion),
               idTipoCliente: Number(data.idTipoCliente),
               estado: String(data.estado) === "true",
+              enviarCorreos: String(data.enviarCorreos) === "true",
               correos: correosCliente,
             };
 
@@ -687,6 +706,12 @@ export function ClientesTab() {
               id="estado"
               {...registerEdit("estado")}
             />
+            <InputSelectStateBoolean
+              label="Enviar correos a sus contactos"
+              placeholder="Enviar correos"
+              id="enviarCorreos"
+              {...registerEdit("enviarCorreos")}
+            />
           </div>
           {/* Contactos que reciben los avisos de las ordenes asignadas directo a este cliente (sin puesto). Las
               ordenes de un puesto avisan a los contactos del puesto */}
@@ -697,7 +722,8 @@ export function ClientesTab() {
             <Typography variant="caption" color="text.secondary">
               Reciben los avisos de las órdenes asignadas directamente a este
               cliente (sin puesto). Las órdenes de un puesto avisan a los
-              correos del puesto.
+              correos del puesto. Solo se envían si "Enviar correos a sus
+              contactos" está activo.
             </Typography>
             <ConfiguracionCorreo
               correos={correosCliente}
@@ -727,6 +753,7 @@ export function ClientesTab() {
               {
                 ...data,
                 idCiudad: Number(data.idCiudad),
+                enviarCorreos: String(data.enviarCorreos) === "true",
                 correos: correos,
                 idClienteFacturacion: isFacturacionDiferente ? Number(data.idClienteFacturacion) : null,
               },
@@ -788,6 +815,12 @@ export function ClientesTab() {
                   maxLength={2}
                   required
                   {...registerAddPuesto("diasAnticipaticionNotificacion")}
+                />
+                <InputSelectStateBoolean
+                  label="Enviar correos a sus contactos"
+                  placeholder="Enviar correos"
+                  id="enviarCorreos"
+                  {...registerAddPuesto("enviarCorreos")}
                 />
                 <CoordinateInput
                   label="Latitud"

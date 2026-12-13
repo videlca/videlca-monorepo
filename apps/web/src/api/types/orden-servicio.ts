@@ -201,4 +201,7 @@ export interface DestinatariosCreacionOrden {
   puesto: DestinatarioCreacion[];
   cliente: DestinatarioCreacion[];
   aplicacion: DestinatarioCreacion[];
+  // Envio de correos del puesto (y su cliente) y del cliente; null si la orden no tiene puesto / cliente
+  enviarCorreosPuesto: boolean | null;
+  enviarCorreosCliente: boolean | null;
 }

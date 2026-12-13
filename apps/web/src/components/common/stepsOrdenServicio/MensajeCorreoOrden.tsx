@@ -330,7 +330,11 @@ export const MensajeCorreoOrden = ({
             {esPuesto && (
               <GrupoDestinatarios
                 titulo="Correos del puesto"
-                vacio="El puesto no tiene correos asociados"
+                vacio={
+                  destinatarios?.enviarCorreosPuesto === false
+                    ? "El envío de correos está desactivado para este puesto o su cliente"
+                    : "El puesto no tiene correos asociados"
+                }
                 destinatarios={destinatarios?.puesto ?? []}
                 seleccionados={seleccionados}
                 onToggle={toggle}
@@ -339,7 +343,9 @@ export const MensajeCorreoOrden = ({
             <GrupoDestinatarios
               titulo="Correos del cliente"
               vacio={
-                esPuesto
+                destinatarios?.enviarCorreosCliente === false
+                  ? "El envío de correos está desactivado para este cliente"
+                  : esPuesto
                   ? "El cliente no tiene otros correos además de los del puesto"
                   : "El cliente no tiene correos asociados"
               }

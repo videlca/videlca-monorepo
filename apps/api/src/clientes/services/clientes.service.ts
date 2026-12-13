@@ -333,7 +333,7 @@ export class ClientesService {
         estados,
       }));
 
-      if (!emailsExistentes.has(correoDto.email.toLowerCase().trim())) {
+      if (cliente.enviarCorreos && !emailsExistentes.has(correoDto.email.toLowerCase().trim())) {
         await enviarCorreoContactoVinculado(this.emailService, correoDto, `el cliente ${cliente.nombre}`);
       }
 
@@ -348,8 +348,11 @@ export class ClientesService {
     const result = await this.correoRepository
       .createQueryBuilder('correo')
       .innerJoin('correo_estado', 'ce', 'ce.correo_id = correo.idCorreo')
+      .innerJoin('correo.cliente', 'cliente')
       .where('correo.idCliente = :idCliente', { idCliente })
       .andWhere('ce.estado_id = :idEstadoOrden', { idEstadoOrden })
+      // Solo si el cliente tiene activo el envio de correos
+      .andWhere('cliente.enviarCorreos = :activo', { activo: true })
       .select('correo.email')
       .getMany();
 

@@ -35,6 +35,10 @@ export const createClienteSchema = yup.object({
     .number()
     .optional()
     .transform((value) => (isNaN(value) ? undefined : value)),
+  enviarCorreos: yup
+    .boolean()
+    .typeError("El campo enviar correos debe ser boolean")
+    .optional(),
 });
 
 /**
@@ -76,6 +80,10 @@ export const updateClienteSchema = yup.object({
   estado: yup
     .boolean()
     .typeError("El campo estado debe ser boolean")
+    .optional(),
+  enviarCorreos: yup
+    .boolean()
+    .typeError("El campo enviar correos debe ser boolean")
     .optional(),
 });
 

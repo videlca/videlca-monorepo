@@ -1,4 +1,4 @@
-import { IsArray, IsNotEmpty, IsOptional, IsString, IsEmail, Length, ValidateNested, ArrayMinSize, IsNumber, IsPositive, Min, Max, MaxLength, IsNumberString, MinLength, ValidateIf } from 'class-validator';
+import { IsArray, IsBoolean, IsNotEmpty, IsOptional, IsString, IsEmail, Length, ValidateNested, ArrayMinSize, IsNumber, IsPositive, Min, Max, MaxLength, IsNumberString, MinLength, ValidateIf } from 'class-validator';
 import { Type } from 'class-transformer';
 
 
@@ -98,5 +98,10 @@ export class CreateLocacionDto {
   @ValidateNested({ each: true })
   @Type(() => CreateCorreoDto)
   correos: CreateCorreoDto[];
+
+  // Si sus contactos reciben los correos automaticos (ademas debe estar activo en el cliente)
+  @IsOptional()
+  @IsBoolean({ message: 'El campo enviar correos debe ser boolean' })
+  enviarCorreos?: boolean;
 
 }

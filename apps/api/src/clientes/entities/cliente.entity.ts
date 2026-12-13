@@ -50,6 +50,14 @@ export class Cliente {
     })
     estado: boolean;
 
+    // RECIBE CORREOS AUTOMATICOS (contactos) -> bool
+    @Column({
+        type: 'boolean',
+        name: 'enviar_correos',
+        default: false
+    })
+    enviarCorreos: boolean;
+
     // tipo cliente -> relacion
     @ManyToOne(
         () => TipoCliente,

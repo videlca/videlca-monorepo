@@ -85,6 +85,8 @@ export interface Cliente {
   numeroIdentificacion: string;
   nombre: string;
   estado: boolean;
+  // Si sus contactos reciben los correos automaticos
+  enviarCorreos: boolean;
   idTipoIdentificacion: TipoIdentificacion;
   idTipoCliente: TipoCliente;
   idSubSegmentacion: SubSegmentacion;
@@ -119,6 +121,8 @@ export interface Puesto {
   segundoTelefono: string;
   diasAnticipaticionNotificacion: number;
   estado: boolean;
+  // Si sus contactos reciben los correos automaticos (ademas debe estar activo en el cliente)
+  enviarCorreos: boolean;
   idCiudad: Ciudad;
   idCliente: Cliente;
   idClienteFacturacion?: Cliente | null;

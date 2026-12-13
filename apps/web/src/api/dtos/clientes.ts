@@ -35,6 +35,7 @@ export interface CreatePuestoDto {
   idClienteFacturacion?: number | null;
   diasAnticipaticionNotificacion: number;
   idCliente: number;
+  enviarCorreos?: boolean;
   correos: CreateCorreoDto[];
 }
 
@@ -57,6 +58,7 @@ export interface CreateClienteDto {
   nombre: string;
   idTipoCliente: number;
   idSubSegmentacion?: number;
+  enviarCorreos?: boolean;
   // Contactos para las notificaciones de las ordenes asignadas directo al cliente
   correos?: CreateCorreoDto[];
 }
@@ -68,6 +70,7 @@ export interface UpdateClienteDto {
   idTipoCliente?: number;
   idSubSegmentacion?: number | null;
   estado?: boolean;
+  enviarCorreos?: boolean;
   // Contactos para las notificaciones de las ordenes asignadas directo al cliente
   correos?: CreateCorreoDto[];
 }

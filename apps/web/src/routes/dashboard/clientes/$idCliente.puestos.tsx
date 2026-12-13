@@ -35,6 +35,7 @@ import { FormsModal } from "../../../components/ui/modals/FormsModal";
 import { FormSection } from "../../../components/common/FormSection";
 import { InputForm } from "../../../components/common/InputForm";
 import { InputSelect } from "../../../components/common/InputSelect";
+import { InputSelectStateBoolean } from "../../../components/common/InputSelectState";
 import { ConfirmarDelete } from "../../../components/ui/modals/ConfirmarDelete";
 import { MoreActionsButton } from "../../../components/ui/common/MoreActionsButton";
 import { ConfiguracionCorreo } from "../../../components/common/ConfiguracionCorreo";
@@ -93,6 +94,7 @@ export function RouteComponent() {
       telefono: "",
       segundoTelefono: "",
       diasAnticipaticionNotificacion: 0,
+      enviarCorreos: false,
       correos: [],
     },
   });
@@ -121,6 +123,7 @@ export function RouteComponent() {
       diasAnticipaticionNotificacion: 0,
       correos: [],
       estado: true,
+      enviarCorreos: false,
     },
   });
 
@@ -158,6 +161,7 @@ export function RouteComponent() {
             diasAnticipaticionNotificacion:
               data.data.diasAnticipaticionNotificacion,
             estado: data.data.estado,
+            enviarCorreos: data.data.enviarCorreos ?? false,
             idClienteFacturacion: data.data.idClienteFacturacion?.idCliente || null,
             correos: [...correosFormatted],
           });
@@ -242,6 +246,11 @@ export function RouteComponent() {
       accessorKey: "estado",
       header: "Estado",
       cell: ({ row }) => <StateLabel state={row.original.estado} />,
+    },
+    {
+      accessorKey: "enviarCorreos",
+      header: "Envío de correos",
+      cell: ({ row }) => <StateLabel state={row.original.enviarCorreos} />,
     },
     {
       accessorKey: "acciones",
@@ -330,6 +339,7 @@ export function RouteComponent() {
               {
                 ...data,
                 idCiudad: Number(data.idCiudad),
+                enviarCorreos: String(data.enviarCorreos) === "true",
                 correos: correos,
                 idClienteFacturacion: isFacturacionDiferente ? Number(data.idClienteFacturacion) : null,
                 idCliente: Number(idCliente),
@@ -392,6 +402,12 @@ export function RouteComponent() {
                   maxLength={2}
                   required
                   {...registerAddPuesto("diasAnticipaticionNotificacion")}
+                />
+                <InputSelectStateBoolean
+                  label="Enviar correos a sus contactos"
+                  placeholder="Enviar correos"
+                  id="enviarCorreos"
+                  {...registerAddPuesto("enviarCorreos")}
                 />
                 <CoordinateInput
                   label="Latitud"
@@ -527,6 +543,7 @@ export function RouteComponent() {
                 data: {
                   ...data,
                   idCiudad: Number(data.idCiudad),
+                  enviarCorreos: String(data.enviarCorreos) === "true",
                   correos: correos,
                 },
               },
@@ -588,6 +605,12 @@ export function RouteComponent() {
                   id="diasAnticipaticionNotificacion"
                   required
                   {...registerEdit("diasAnticipaticionNotificacion")}
+                />
+                <InputSelectStateBoolean
+                  label="Enviar correos a sus contactos"
+                  placeholder="Enviar correos"
+                  id="enviarCorreos"
+                  {...registerEdit("enviarCorreos")}
                 />
                 <CoordinateInput
                   label="Latitud"

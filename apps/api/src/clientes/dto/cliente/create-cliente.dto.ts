@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsArray, IsNotEmpty, IsNumber, IsNumberString, IsPositive, IsString, IsOptional, MaxLength, Min, ValidateNested } from "class-validator";
+import { IsArray, IsBoolean, IsNotEmpty, IsNumber, IsNumberString, IsPositive, IsString, IsOptional, MaxLength, Min, ValidateNested } from "class-validator";
 import { Type } from "class-transformer";
 import { CreateCorreoDto } from "../locacion/create-locacion.dto";
 
@@ -47,5 +47,10 @@ export class CreateClienteDto {
     @ValidateNested({ each: true })
     @Type(() => CreateCorreoDto)
     correos?: CreateCorreoDto[];
+
+    @ApiProperty({ description: 'Si sus contactos reciben los correos automaticos', example: false, required: false })
+    @IsOptional()
+    @IsBoolean({ message: 'El campo enviar correos debe ser boolean' })
+    enviarCorreos?: boolean;
 
 }

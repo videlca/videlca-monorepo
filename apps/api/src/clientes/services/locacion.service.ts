@@ -123,9 +123,11 @@ export class LocacionService {
     
                 const savedCorreo = await queryRunner.manager.save(Correo, correo);
 
-                // ENVIAR EMAIL PARA SABER SI CORREO FUNCIONA
-                await this.notificationEmail(correoDto, savedLocacion.nombre);
-            
+                // ENVIAR EMAIL PARA SABER SI CORREO FUNCIONA (solo si el puesto y su cliente tienen el envio activo)
+                if (createLocacionDto.enviarCorreos === true && cliente.enviarCorreos) {
+                    await this.notificationEmail(correoDto, savedLocacion.nombre);
+                }
+
                 correosCreados.push(savedCorreo);
 
             }
@@ -519,7 +521,10 @@ export class LocacionService {
             });
 
             const crearCorreos = await this.analizarCambiosCorreos(correosExistentes, uniqueCorreos);
-    
+
+            // El correo de bienvenida solo sale si el puesto y su cliente tienen el envio activo
+            const envioActivo = Boolean(locacionExistente.enviarCorreos && locacionExistente.idCliente?.enviarCorreos);
+
             // Si se actualizan los correos
             if (correos && uniqueCorreos.length > 0) {
 
@@ -566,7 +571,7 @@ export class LocacionService {
                     const savedCorreo = await queryRunner.manager.save(Correo, correo);
 
                     // Validar si este correo está en la lista de envío
-                    const debeEnviarCorreo = crearCorreos.some(emailEnvio => 
+                    const debeEnviarCorreo = envioActivo && crearCorreos.some(emailEnvio =>
                         emailEnvio.email === correo.email
                     );
                     
@@ -654,8 +659,13 @@ export class LocacionService {
         const result = await this.correoRepository
             .createQueryBuilder('correo')
             .innerJoin('correo_estado', 'ce', 'ce.correo_id = correo.idCorreo')
+            .innerJoin('correo.locacion', 'locacion')
+            .innerJoin('locacion.idCliente', 'cliente')
             .where('correo.idLocacion = :idLocacion', { idLocacion })
             .andWhere('ce.estado_id = :idEstadoOrden', { idEstadoOrden })
+            // Solo si el puesto y su cliente tienen activo el envio de correos
+            .andWhere('locacion.enviarCorreos = :activo', { activo: true })
+            .andWhere('cliente.enviarCorreos = :activo', { activo: true })
             .select('correo.email')
             .getMany();
             

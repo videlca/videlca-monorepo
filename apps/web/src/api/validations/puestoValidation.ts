@@ -108,6 +108,10 @@ export const updatePuestoSchema = yup.object({
     .optional(),
 
   correos: yup.array().optional(),
+  enviarCorreos: yup
+    .boolean()
+    .typeError("El campo enviar correos debe ser boolean")
+    .optional(),
 });
 
 /**
@@ -213,4 +217,8 @@ export const createPuestoSchema = yup.object({
     .transform((value) => (isNaN(value) ? null : value)),
 
   correos: yup.array().optional(),
+  enviarCorreos: yup
+    .boolean()
+    .typeError("El campo enviar correos debe ser boolean")
+    .optional(),
 });
